@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Lumen VPN</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-configs" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></symbol>
+    <symbol id="i-logs" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM9 11h6m-6 4h6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.3-2 .9-2.2-1.1-2 3.4L5 10v2.6l-1.8 1.5 2 3.5 2.2-1 2 .8.6 2.6h4l.6-2.6 2-.8 2.2 1 2-3.5-1.8-1.5V10l1.8-1.5-2-3.4-2.2 1.1-2-.9L14 3z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8m4.8-5a8 8 0 1 1-9.6 0"/></symbol>
+  </svg>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="app">
+    <header><div class="brand"><span class="brand-mark"><img src="logo.png" alt=""></span><span><b>Lumen</b> <em>VPN</em></span></div><div class="badge"><span class="dot"></span><span id="header-state">Starting</span></div></header>
+    <main id="viewport">
+      <section id="home" class="home">
+        <div class="orbital" aria-hidden="true"><span></span><span></span><i></i><b></b></div>
+        <p class="eyebrow" id="routing-mode">WINDOWS SYSTEM PROXY</p>
+        <h1 id="connection-state">Disconnected</h1>
+        <button id="choose" class="glass route" data-page="configs"><span><small>ACTIVE PROFILE</small><strong id="route-name">Choose a config</strong></span><span class="latency" id="route-latency"></span><svg><use href="#i-arrow"/></svg></button>
+        <div id="traffic" class="traffic">No active traffic</div>
+        <button class="primary connect" data-action="toggle"><svg><use href="#i-power"/></svg><span id="connect-text">Connect</span></button>
+      </section>
+      <section id="configs" hidden>
+        <div class="headline"><div><p class="eyebrow">SERVER LIBRARY</p><h1>Configs</h1></div><div class="row config-actions"><button data-page="feeds">Subscriptions</button><details class="add-options" id="add-options"><summary class="primary">＋ Add</summary><div class="glass add-popover"><button id="open-add">Add subscription</button><button id="open-import">Add config</button></div></details></div></div>
+        <div id="feed-tabs" class="tabs"></div>
+        <div class="toolbar"><input type="search" id="filter" placeholder="Find a config…" aria-label="Find a config"><button data-action="latency-sort">Latency ↑</button><button id="test" class="primary" data-action="test">Test servers</button></div>
+        <div id="server-list" class="stack"></div>
+        <p id="list-hint" class="hint">Latency is measured through each proxy over HTTPS.</p>
+      </section>
+      <section id="feeds" hidden>
+        <button class="back-link" data-page="configs">‹ Back to configs</button>
+        <div class="headline"><h1>Subscriptions</h1><button class="primary" id="add-feed">＋ Add subscription</button></div>
+        <div id="feed-list" class="stack"></div>
+      </section>
+      <section id="logs" hidden>
+        <div class="headline"><div><p class="eyebrow">DIAGNOSTICS</p><h1>Logs</h1></div><div class="row"><button data-action="export">Export</button><button data-action="recover">Repair proxy</button></div></div>
+        <pre id="events" class="glass"></pre>
+      </section>
+      <section id="settings" hidden>
+        <div class="headline"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1></div></div>
+        <article class="glass panel">
+          <h2>Appearance</h2><p class="hint">Set the mood, finish and accent.</p>
+          <div class="setting"><strong>Theme</strong><div class="segments"><button data-theme-choice="Light">Light</button><button data-theme-choice="Dark">Dark</button><button data-theme-choice="System">System</button></div></div>
+          <div class="setting"><strong>Finish</strong><div class="segments"><button data-finish="glass">Glass</button><button data-finish="matte">Matte</button></div></div>
+          <div class="setting"><strong>Accent</strong><div class="swatches"><button data-accent="#2979c9" aria-label="Ice blue"></button><button data-accent="#16836d" aria-label="Mint"></button><button data-accent="#8057ca" aria-label="Lilac"></button><button data-accent="#c05272" aria-label="Rose"></button><button data-accent="#aa5c22" aria-label="Copper"></button><input id="custom-accent" type="color" aria-label="Custom color"></div></div>
+        </article>
+        <article class="glass panel" id="protection-settings">
+          <h2>Protection</h2>
+          <label class="check bypass-toggle"><span>Kill switch</span><input id="kill-switch" class="switch" type="checkbox" role="switch"></label>
+          <p class="hint">Blocks outbound non-VPN and plaintext DNS traffic while connected or reconnecting. Windows requests administrator permission when connecting. Loopback, DHCP, local network, and enabled bypassed apps remain allowed.</p>
+          <p class="form-status" id="kill-switch-status" role="status" hidden></p>
+        </article>
+        <details class="glass panel"><summary>Network & background</summary>
+          <form id="network">
+            <label>Local port<input name="port" type="number" min="1024" max="65535" required></label>
+            <label>Health check (HTTPS 204)<input name="probe" type="url" required></label>
+            <label>Refresh interval in hours (0 = off)<input name="refresh" type="number" min="0" max="720" required></label>
+            <label class="check"><input name="reconnect" type="checkbox">Auto-reconnect</label>
+            <label class="check"><input name="tray" type="checkbox">Minimize to the system tray</label>
+            <p class="hint">Closing the window keeps Lumen VPN running. Use Exit from its tray menu to quit.</p>
+            <button class="primary" type="submit">Save network settings</button>
+          </form>
+        </details>
+        <details class="glass panel" id="bypass-settings"><summary>Bypass apps &amp; services</summary>
+          <label class="check bypass-toggle"><span>Windows tunnel</span><input id="tunnel-enabled" class="switch" type="checkbox" role="switch"></label>
+          <p class="hint">Use this mode for apps that ignore the Windows proxy. Windows requests administrator permission when the tunnel starts.</p>
+          <label class="check bypass-toggle"><span>Enable bypass</span><input id="bypass-enabled" class="switch" type="checkbox" role="switch"></label>
+          <p class="hint">Selected programs and domains connect directly. Applying changes may briefly interrupt open connections.</p>
+          <div class="setting"><div class="segments bypass-sections" role="group" aria-label="Bypass program type"><button id="bypass-app-tab" type="button" aria-pressed="true">Applications</button><button id="bypass-service-tab" type="button" aria-pressed="false">Services</button></div><button id="bypass-refresh" type="button" aria-label="Refresh programs">Refresh</button></div>
+          <input type="search" id="bypass-search" placeholder="Find an app…" aria-label="Find an app">
+          <p class="hint" id="bypass-app-status" role="status" hidden></p>
+          <ul class="bypass-list app-list" id="bypass-apps" aria-label="Available applications"></ul>
+          <form id="bypass-form">
+            <label for="bypass-domain">Service domains</label>
+            <div class="row"><input id="bypass-domain" name="domain" placeholder="example.com" dir="ltr" spellcheck="false" maxlength="253" required><button type="submit">Add domain</button></div>
+            <p class="hint">A domain includes its subdomains.</p>
+          </form>
+          <ul class="bypass-list" id="bypass-domains" aria-label="Bypassed domains"></ul>
+          <p class="form-status" id="bypass-status" role="status" hidden></p>
+        </details>
+        <article class="glass panel"><h2>Connection engine</h2><p id="engine" class="hint"></p><div id="engine-actions" class="row"><button data-action="download-core">Download core</button><button data-action="open-core">Open official ZIP</button></div></article>
+        <p class="hint app-version" id="app-version"></p>
+      </section>
+    </main>
+    <div id="notice" class="notice" role="status"></div>
+    <nav class="glass dock" aria-label="Main navigation">
+      <button data-page="home"><svg><use href="#i-home"/></svg>Home</button>
+      <button data-page="configs"><svg><use href="#i-configs"/></svg>Configs</button>
+      <button data-page="logs"><svg><use href="#i-logs"/></svg>Logs</button>
+      <button data-page="settings"><svg><use href="#i-settings"/></svg>Settings</button>
+    </nav>
+  </div>
+  <dialog id="add-dialog" class="glass subscription-dialog">
+    <div class="headline"><h2 id="add-title">Add subscription</h2><button type="button" id="close-add" aria-label="Close">×</button></div>
+    <form id="feed-form">
+      <label>Subscription link<input name="url" type="url" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://provider.example/sub/…" maxlength="8192" required></label>
+      <label>Name <span class="optional">(optional)</span><input name="name" placeholder="e.g. My servers" maxlength="100" dir="auto"></label>
+      <p class="form-status" id="feed-status" role="status" hidden></p>
+      <div class="row modal-actions"><button type="button" id="cancel-feed">Cancel</button><button class="primary" id="submit-feed" type="submit">Add subscription</button></div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" class="glass subscription-dialog">
+    <div class="headline"><h2>Add config</h2><button type="button" id="close-import" aria-label="Close">×</button></div>
+    <form id="import-form"><label>Config link or JSON<textarea name="profile" rows="3" required></textarea></label><div class="row"><button class="primary" type="submit">Add config</button><button type="button" id="open-profile-file">Open file</button></div></form>
+  </dialog>
+  <dialog id="edit-dialog" class="glass">
+    <div class="headline"><h2 id="edit-title">Edit profile</h2><button type="button" id="close-edit" aria-label="Close">×</button></div>
+    <form id="edit-form"><label>Local name<input name="alias" maxlength="100" placeholder="Blank resets the name"></label><div class="row"><button class="primary" type="submit">Save name</button><button type="button" id="remove-profile">Remove profile</button></div></form>
+  </dialog>
+  <dialog id="confirm-dialog" class="glass">
+    <div class="headline"><h2 id="confirm-title">Confirm removal</h2></div>
+    <form method="dialog"><div class="row"><button value="cancel">Cancel</button><button class="primary" value="remove">Remove</button></div></form>
+  </dialog>
+</body>
+</html>

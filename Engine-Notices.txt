@@ -1,0 +1,14 @@
+Lumen VPN includes the unmodified sing-box 1.15.0-alpha.16 Windows amd64 release.
+Its license notice and GNU GPL version 3 accompany the binary.
+
+Release: https://github.com/SagerNet/sing-box/releases/tag/v1.15.0-alpha.16
+Corresponding source: https://codeload.github.com/SagerNet/sing-box/zip/refs/tags/v1.15.0-alpha.16
+The Lumen VPN download directory also contains sing-box-1.15.0-alpha.16-source.zip.
+
+The official release includes libcronet.dll from cronet-go revision 2767273ce7ab.
+Cronet packaging and build source: https://github.com/SagerNet/cronet-go/tree/2767273ce7ab
+
+Lumen VPN includes the unmodified Xray-core 26.11.9 Windows x64 executable for compatible outbounds.
+Release: https://github.com/XTLS/Xray-core/releases/tag/v26.11.9
+Corresponding source: https://codeload.github.com/XTLS/Xray-core/zip/refs/tags/v26.11.9
+The Lumen VPN download directory also contains Xray-core-26.11.9-source.zip.

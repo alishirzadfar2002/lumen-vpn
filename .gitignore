@@ -1,0 +1,22 @@
+# Build outputs & scratch directories
+.lumenvpn-build-*/
+*.exe
+*.dll
+*.ico
+*.zip
+*.log
+
+# Certificates, keys, and local data
+*.pfx
+*.pem
+*.p12
+*.key
+*.dpapi
+vault.dat
+
+# IDE & OS files
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
